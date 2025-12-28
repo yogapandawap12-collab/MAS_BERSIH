@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Bisnis Saya</title>
+    <style>
+        /* CSS Sederhana */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #444;
+            padding: 10px;
+            text-align: center;
+        }
+        nav button {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        nav button:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        section {
+            display: none;
+            padding: 40px;
+            background-color: white;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .active {
+            display: block;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button[type="submit"] {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .social-link img {
+            width: 30px;
+            height: 30px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        @media (max-width: 600px) {
+            section {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Selamat Datang di MAS_BERSIH</h1>
+        <p>Pilih menu di bawah untuk melihat profil bisnis, melakukan pemesanan, daftar sebagai mitra dan sosial media.</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('profil')">Profil Bisnis</button>
+        <button onclick="showSection('pemesanan')">Pemesanan</button>
+        <button onclick="showSection('kemitraan')">Kemitraan</button>
+        <button onclick="showSection('sosial')">Sosial Media</button>
+    </nav>
+
+    <section id="profil">
+        <h2>Profil Bisnis</h2>
+        <p><strong>Nama Bisnis:</strong> MAS_BERSIH</p>
+        <p><strong>Deskripsi Bisnis:</strong> Kami menyediakan layanan jasa profesional di berbagai domisili, dengan mitra terpercaya.</p>
+        <p><strong>Daftar Layanan:</strong></p>
+        <ul>
+            <li>pembersihan kos</li>
+            <li>pembersihan rumah</li>
+            <li>pembersihan kontrakan</li>
+        </ul>
+        <p><strong>Informasi Kontak:</strong> Email: info@bisniskami.com | Telepon: 0812-3456-7890</p>
+    </section>
+
+    <section id="pemesanan">
+        <h2>Pemesanan</h2>
+        <label for="domisili">Pilih Domisili:</label>
+        <select id="domisili" onchange="showPenyedia()">
+            <option value="">-- Pilih Domisili --</option>
+            <option value="jakarta">Jakarta</option>
+            <option value="Depok">Depok</option>
+        </select>
+        <div id="penyedia-list" style="display: none; margin-top: 20px;">
+            <h3>Daftar Penyedia Jasa di Domisili Terpilih</h3>
+            <ul id="penyedia-ul"></ul>
+        </div>
+        <div id="pembayaran" style="display: none; margin-top: 20px;">
+            <h3>Mode Pembayaran</h3>
+            <button onclick="alert('Pembayaran via Transfer Bank dipilih. Silakan transfer ke rekening XXX.')">Transfer Bank</button>
+            <button onclick="alert('Pembayaran via E-Wallet dipilih. Silakan transfer ke akun XXX.')">Transfer E-Wallet</button>
+        </div>
+    </section>
+
+    <section id="kemitraan">
+        <h2>Kemitraan</h2>
+        <button onclick="showFormMitra()">Daftar sebagai Mitra</button>
+        <form id="form-biodata" style="display: none; margin-top: 20px;" onsubmit="handleBiodataSubmit(event)">
+            <h3>Pengisian Biodata</h3>
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Domisili" required>
+            <input type="text" placeholder="Nomor Telepon" required>
+            <button type="submit">Kirim Biodata</button>
+        </form>
+        <div id="upload-foto" style="display: none; margin-top: 20px;">
+            <h3>Upload Pas Foto</h3>
+            <input type="file" accept="image/*" onchange="handleFotoUpload(event)">
+        </div>
+        <div id="info-mitra" style="display: none; margin-top: 20px;">
+            <h3>Informasi</h3>
+            <p>Penerimaan sebagai mitra akan diinformasikan melalui email. Terima kasih!</p>
+        </div>
+    </section>
+
+    <section id="sosial">
+        <h2>Sosial Media</h2>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=IG" alt="Instagram">
+            <a href="https://instagram.com/bisniskami" target="_blank">Instagram: @bisniskami</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=FB" alt="Facebook">
+            <a href="https://facebook.com/bisniskami" target="_blank">Facebook: Bisnis Kami</a>
+        </div>
+        <div class="social-link">
+            <img src="https://via.placeholder.com/30?text=TW" alt="Twitter">
+            <a href="https://twitter.com/bisniskami" target="_blank">Twitter: @bisniskami</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Bisnis Kami. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk navigasi dan interaksi
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Data dummy untuk penyedia jasa per domisili
+        const penyediaData = {
+            jakarta: [
+                { nama: 'Ahmad', biodata: 'Pekerja berpengalaman di Jakarta' },
+                { nama: 'Budi', biodata: 'Spesialis layanan A di Jakarta' }
+            ],
+            bandung: [
+                { nama: 'Citra', biodata: 'Pekerja handal di Bandung' },
+                { nama: 'Dewi', biodata: 'Spesialis layanan B di Bandung' }
+            ],
+            surabaya: [
+                { nama: 'Eko', biodata: 'Pekerja profesional di Surabaya' },
+                { nama: 'Fajar', biodata: 'Spesialis layanan C di Surabaya' }
+            ]
+        };
+
+        function showPenyedia() {
+            const domisili = document.getElementById('domisili').value;
+            const list = document.getElementById('penyedia-ul');
+            const penyediaDiv = document.getElementById('penyedia-list');
+            list.innerHTML = '';
+            if (domisili && penyediaData[domisili]) {
+                penyediaData[domisili].forEach(p => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `${p.nama} - ${p.biodata} <button onclick="showPembayaran()">Pilih Jasa Ini</button>`;
+                    list.appendChild(li);
+                });
+                penyediaDiv.style.display = 'block';
+            } else {
+                penyediaDiv.style.display = 'none';
+            }
+            document.getElementById('pembayaran').style.display = 'none';
+        }
+
+        function showPembayaran() {
+            document.getElementById('pembayaran').style.display = 'block';
+        }
+
+        function showFormMitra() {
+            document.getElementById('form-biodata').style.display = 'block';
+        }
+
+        function handleBiodataSubmit(event) {
+            event.preventDefault();
+            alert('Biodata berhasil dikirim!');
+            document.getElementById('form-biodata').style.display = 'none';
+            document.getElementById('upload-foto').style.display = 'block';
+        }
+
+        function handleFotoUpload(event) {
+            if (event.target.files.length > 0) {
+                alert('Pas foto berhasil diupload!');
+                document.getElementById('upload-foto').style.display = 'none';
+                document.getElementById('info-mitra').style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
